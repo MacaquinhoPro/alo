@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cat + Students — Glass UI</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <h1>Cat + Students — Glass UI</h1>
+      <p class="subtitle">Consulta The Cat API y una base de datos local de estudiantes — GraphQL (cliente)</p>
+    </header>
+
+    <main class="container">
+      <section class="panel cats-panel">
+        <div class="panel-header">
+          <h2>1. Cats (The Cat API)</h2>
+          <div class="panel-note">Selecciona campos y cantidad. Haz click en <strong>Fetch Cats</strong></div>
+        </div>
+
+        <div class="panel-body">
+          <div class="controls-row">
+            <label class="num-label">Cantidad
+              <input id="cats-limit" type="number" min="1" max="20" value="6" />
+            </label>
+
+            <div class="fields">
+              <label class="chk">
+                <input type="checkbox" data-field="id" checked />
+                <span class="chk-box"></span>
+                ID
+              </label>
+              <label class="chk">
+                <input type="checkbox" data-field="url" checked />
+                <span class="chk-box"></span>
+                URL (imagen)
+              </label>
+              <label class="chk">
+                <input type="checkbox" data-field="width" />
+                <span class="chk-box"></span>
+                Width
+              </label>
+              <label class="chk">
+                <input type="checkbox" data-field="height" />
+                <span class="chk-box"></span>
+                Height
+              </label>
+              <label class="chk">
+                <input type="checkbox" data-field="breeds" />
+                <span class="chk-box"></span>
+                Breeds (id, name)
+              </label>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button id="fetch-cats" class="btn">Fetch Cats (GraphQL)</button>
+            <button id="generate-cats-query" class="btn ghost">Generar Query</button>
+          </div>
+
+          <div class="output-area">
+            <div class="query-box">
+              <h3>Query (generada)</h3>
+              <pre id="cats-query" class="code"></pre>
+            </div>
+
+            <div class="result-box">
+              <h3>Resultado / Errores</h3>
+              <pre id="cats-result" class="code"></pre>
+            </div>
+          </div>
+
+          <h3 class="gallery-title">Galería</h3>
+          <div id="cats-gallery" class="gallery"></div>
+        </div>
+      </section>
+
+      <section class="panel students-panel">
+        <div class="panel-header">
+          <h2>2. Students (DB local)</h2>
+          <div class="panel-note">Selecciona campos y pulsa <strong>Fetch Students</strong></div>
+        </div>
+
+        <div class="panel-body">
+          <div class="fields-row">
+            <label class="chk">
+              <input type="checkbox" data-field="id" checked />
+              <span class="chk-box"></span>
+              ID
+            </label>
+            <label class="chk">
+              <input type="checkbox" data-field="name" checked />
+              <span class="chk-box"></span>
+              Name
+            </label>
+            <label class="chk">
+              <input type="checkbox" data-field="age" />
+              <span class="chk-box"></span>
+              Age
+            </label>
+            <label class="chk">
+              <input type="checkbox" data-field="major" />
+              <span class="chk-box"></span>
+              Major
+            </label>
+            <label class="chk">
+              <input type="checkbox" data-field="gpa" />
+              <span class="chk-box"></span>
+              GPA
+            </label>
+          </div>
+
+          <div class="actions">
+            <button id="fetch-students" class="btn">Fetch Students (GraphQL)</button>
+            <button id="generate-students-query" class="btn ghost">Generar Query</button>
+          </div>
+
+          <div class="output-area">
+            <div class="query-box">
+              <h3>Query (generada)</h3>
+              <pre id="students-query" class="code"></pre>
+            </div>
+
+            <div class="result-box">
+              <h3>Resultado / Errores</h3>
+              <pre id="students-result" class="code"></pre>
+            </div>
+          </div>
+
+          <h3 class="table-title">Tabla de Estudiantes</h3>
+          <div id="students-table-wrap" class="table-wrap"></div>
+        </div>
+      </section>
+    </main>
+
+
+  <script src="script.js"></script>
+</body>
+</html>
